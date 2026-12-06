@@ -16,6 +16,10 @@ namespace sakuraShusi.Controllers
     public class AuthController(SakuraSushiContext _context) : ControllerBase
     {
 
+        private const string Letters = "ABCDEFHIJKLMNOPQRSTUVWXYZ";
+        private const string Digits = "0123456789";
+        private const string AlphaNum = Letters + Digits;
+
         [HttpPost("SignIn")]
         public IActionResult login(loginDTO dto)
         {
@@ -39,19 +43,25 @@ namespace sakuraShusi.Controllers
         [HttpGet("Me")]
         public IActionResult me()
         {
-            var getId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            Guid.TryParse(getId, out var resultId);
+            var userId = User.FindFirstValue(ClaimTypes.Sid);
+            var convertGuid = Guid.TryParse(userId, out Guid convertedGuid);
 
-            var user = _context.Users.FirstOrDefault(x => x.Id == resultId);
+            if (!convertGuid)
+            {
+                return BadRequest(new { Message = "Invalid Guid!" });
+            }
+
+            var user = _context.Users.FirstOrDefault(f => f.Id == convertedGuid);
+
             if (user == null)
             {
-                return NotFound();
+                return NotFound(new { Message = "User not found!" });
             }
 
             return Ok(new
             {
-                user.FullName,
                 user.Username,
+                user.FullName,
                 user.Email,
                 user.PhoneNumber,
                 user.Role
