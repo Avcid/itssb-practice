@@ -3,3 +3,12 @@
 
 # Ada Library Information
 *.ali
+
+.vs/
+bin/
+obj/
+*.user
+.gradle/
+build/
+local.properties
+.idea/
