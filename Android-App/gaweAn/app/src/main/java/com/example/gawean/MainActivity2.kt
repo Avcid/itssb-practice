@@ -39,6 +39,18 @@ class MainActivity2 : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            if (!phoneNumber.all { it.isDigit() }) {
+                Toast.makeText(this, "phone number must contain only numbers", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (pass != conPass){
+                Toast.makeText(this, "password do not match", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+
+
             thread {
                 val conn = URL("http://10.0.2.2:5000/api/register").openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"

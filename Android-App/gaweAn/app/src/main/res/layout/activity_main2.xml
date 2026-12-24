@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:id="@+id/etPassword"
-                android:inputType="textEmailAddress"/>
+                android:inputType="textPassword"/>
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -114,7 +114,7 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:id="@+id/etConPassword"
-                android:inputType="textEmailAddress"/>
+                android:inputType="textPassword"/>
 
         </com.google.android.material.textfield.TextInputLayout>
 
