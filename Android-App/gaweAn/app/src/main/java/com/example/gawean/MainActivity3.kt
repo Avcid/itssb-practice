@@ -24,7 +24,7 @@ class MainActivity3 : AppCompatActivity() {
                 when(p0?.position){
                     0 -> changeView(BlankFragment())
                     1 -> changeView(BlankFragment2())
-                    3 -> changeView(BlankFragment3())
+                    2 -> changeView(BlankFragment3())
                 }
             }
 
